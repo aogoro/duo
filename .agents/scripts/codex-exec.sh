@@ -69,7 +69,7 @@ set +e
 # Файл НЕ удаляется перед exit — остаётся для следующего чтения хостом.
 STDERR_FILE="${OUTPUT_FILE}.stderr"
 
-${PROXY:+HTTPS_PROXY=$PROXY} "$CODEX_BIN" exec "${ARGS[@]}" - < "$PROMPT_FILE" 2> "$STDERR_FILE" &
+"$CODEX_BIN" exec "${ARGS[@]}" - < "$PROMPT_FILE" 2> "$STDERR_FILE" &
 CODEX_PID=$!
 
 # Watchdog: TERM → 5s → KILL. При срабатывании пишет marker файл.

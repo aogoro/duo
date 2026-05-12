@@ -43,7 +43,7 @@ CLAUDE_BIN="$(command -v claude)" || { echo "ERROR: claude not found in PATH"; e
 # --- Watchdog секция: отключаем errexit, управляем exit вручную ---
 set +e
 
-${PROXY:+HTTPS_PROXY=$PROXY} "$CLAUDE_BIN" -p \
+"$CLAUDE_BIN" -p \
   --model "$MODEL" \
   --effort "$EFFORT" \
   --no-session-persistence \

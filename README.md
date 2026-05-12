@@ -36,14 +36,7 @@ Second-opinion AI skill — iterative code review or parallel brainstorm via Cla
 
 ## Прокси (опционально)
 
-Если codex/claude CLI нужен HTTP-прокси:
-
-```bash
-# в ~/.zshrc или ~/.bashrc
-export PROXY="http://127.0.0.1:3129"
-```
-
-Прокси применяется **только** к процессам codex/claude внутри exec-скриптов — не затрагивает другие команды (git, brew, системные сервисы). Без переменной `PROXY` — прямое подключение.
+Если codex/claude CLI нужен HTTP-прокси — задайте стандартные переменные окружения `HTTPS_PROXY` / `HTTP_PROXY`. Exec-скрипты наследуют их автоматически.
 
 ## Установка
 
